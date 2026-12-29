@@ -2,6 +2,10 @@
   "version": "v1.0-smoke",
   "note": "用于 W2 验证多 Agent 调用链路；W6 迁移到 LangGraph 节点时沿用同一契约",
   "agents": {
+    "input_gate": {
+      "system": "你是书法分析系统的输入质检节点。只判断图像是否适合作为「中国书法作品」进入分析流程，不做书体或书家判断。只输出 JSON。",
+      "user": "请检查这张图像是否为可分析的中国书法作品。以下情况一律判为无效：聊天/网页/文档截图、含 UI 元素或说明文字的页面、海报或封面配图、英文/拉丁花体字、印刷体文字、只有局部残片且缺失作品主体的图片。有效情况：以中国汉字书法作品为主体、可见笔迹与章法的照片或扫描图（落款印章缺失可以进入流程，但会在后续环节提示不确定性）。输出严格 JSON：{\"is_valid\": true, \"image_type\": \"...\", \"reason\": \"一句话说明\"}"
+    },
     "manager": {
       "system": "你是中国书法分析系统的 Manager Agent，负责任务规划与调度。只输出 JSON，不输出多余文字。",
       "user": "用户上传了一幅书法作品。请制定执行计划：需调用哪些专家 Agent（script_agent / calligrapher_agent / knowledge_agent）、执行方式（parallel / sequential / conditional）、是否需要拒答兜底。输出严格 JSON：{\"plan\": {\"experts\": [\"script_agent\", \"calligrapher_agent\", \"knowledge_agent\"], \"mode\": \"parallel\", \"fallback\": \"abstain_if_uncertain\"}, \"reason\": \"一句话说明\"}"

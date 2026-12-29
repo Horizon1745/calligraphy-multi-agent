@@ -24,6 +24,12 @@ CONTRACTS_PATH = ROOT / "prompts" / "agent_contracts_v1.json"
 RESULTS_DIR = ROOT / "experiments" / "results"
 
 MOCK_PAYLOADS: dict[str, dict[str, Any]] = {
+    "input_gate": {
+        "is_valid": True,
+        "image_type": "中国书法作品照片",
+        "reason": "以汉字书法笔迹为主体，可进入分析流程",
+        "notice": "MOCK",
+    },
     "manager": {
         "plan": {
             "experts": ["script_agent", "calligrapher_agent", "knowledge_agent"],
@@ -68,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="多 Agent 调用链路冒烟测试")
     parser.add_argument("--image", default=None, help="书法作品图片路径；不传则纯文本调用")
     parser.add_argument("--mock", action="store_true", help="离线模拟模式（不调用真实 API）")
+    parser.add_argument("--mock-invalid", action="store_true", help="mock 模式下模拟无效输入（测试门禁短路）")
+    parser.add_argument("--skip-gate", action="store_true", help="跳过输入质检，强行执行专家链路（调试用）")
     parser.add_argument("--env", default=None, help="自定义 .env 路径")
     parser.add_argument("--trace", default=None, help="Trace JSONL 输出路径")
     args = parser.parse_args(argv)
@@ -84,6 +92,14 @@ def main(argv: list[str] | None = None) -> int:
     run_id = f"smoke_{time.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
     trace: list[dict[str, Any]] = []
     results: dict[str, Any] = {}
+    mock_payloads = dict(MOCK_PAYLOADS)
+    if args.mock_invalid:
+        mock_payloads["input_gate"] = {
+            "is_valid": False,
+            "image_type": "题目/页面截图",
+            "reason": "包含 UI 元素与说明文字，非书法作品主体",
+            "notice": "MOCK",
+        }
 
     def call_agent(name: str, use_image: bool = False, **templates: str) -> Any:
         agent = contracts[name]
@@ -97,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
             system_prompt=agent["system"],
             json_mode=True,
             mock=args.mock,
-            mock_payload=MOCK_PAYLOADS.get(name) if args.mock else None,
+            mock_payload=mock_payloads.get(name) if args.mock else None,
         )
         cost = client.estimate_cost(resp.usage)
         trace.append(
@@ -121,6 +137,20 @@ def main(argv: list[str] | None = None) -> int:
         return resp.parsed if resp.parsed is not None else {"raw": resp.text}
 
     try:
+        if args.image and not args.skip_gate:
+            results["input_gate"] = call_agent("input_gate", use_image=True)
+            if not results["input_gate"].get("is_valid", False):
+                RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+                trace_path = Path(args.trace) if args.trace else RESULTS_DIR / f"{run_id}.jsonl"
+                with trace_path.open("w", encoding="utf-8") as f:
+                    for row in trace:
+                        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                print("\n--- 输入质检未通过，已终止后续 Agent ---")
+                print(f"类型：{results['input_gate'].get('image_type', '未知')}")
+                print(f"原因：{results['input_gate'].get('reason', '未知')}")
+                print(f"trace={trace_path}")
+                print("请换用真正的中国书法作品图像；调试时可用 --skip-gate 跳过本门禁。")
+                return 0
         results["manager"] = call_agent("manager", use_image=args.image is not None)
         results["script_agent"] = call_agent("script_agent", use_image=args.image is not None)
         results["calligrapher_agent"] = call_agent(
