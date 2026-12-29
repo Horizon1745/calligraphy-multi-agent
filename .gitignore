@@ -1,0 +1,22 @@
+# Secrets
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data & outputs (keep annotations/ spec and docs)
+data/raw/*
+!data/raw/.gitkeep
+data/eval_set/*
+!data/eval_set/.gitkeep
+experiments/results/*
+!experiments/results/.gitkeep
+*.log
+.DS_Store

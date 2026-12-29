@@ -1,0 +1,18 @@
+# 基础（W1 的 vision.py 只用标准库即可运行）
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pillow>=10.0.0
+
+# W4-W6 编排与知识库
+langgraph>=0.2.0
+langchain-core>=0.3.0
+chromadb>=0.5.0
+rank-bm25>=0.2.2
+
+# W7 可选 OCR（显存/安装成本较高，可按需启用）
+# paddleocr>=2.7.0
+
+# W10 Demo 与实验分析
+streamlit>=1.37.0
+pandas>=2.2.0
+matplotlib>=3.9.0
