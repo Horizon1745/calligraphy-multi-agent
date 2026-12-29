@@ -122,16 +122,20 @@ class VisionClient:
         self.max_retries = int(max_retries or os.getenv("VLM_MAX_RETRIES", "3"))
         self.input_price = float(os.getenv("VLM_INPUT_PRICE_PER_1M", "0"))
         self.output_price = float(os.getenv("VLM_OUTPUT_PRICE_PER_1M", "0"))
+        self.reasoning_effort = os.getenv("VLM_REASONING_EFFORT", "").strip()
 
     def is_configured(self) -> bool:
         return bool(self.api_key and self.base_url and self.model)
 
-    def estimate_cost_usd(self, usage: dict[str, int]) -> float:
-        """按每百万 Token 单价估算单次费用；未配置单价时返回 0。"""
+    def estimate_cost(self, usage: dict[str, int]) -> float:
+        """按每百万 Token 单价估算单次费用（币种由 .env 单价决定）；未配置单价时返回 0。"""
         return (
             usage.get("prompt_tokens", 0) / 1e6 * self.input_price
             + usage.get("completion_tokens", 0) / 1e6 * self.output_price
         )
+
+    # 兼容旧调用名
+    estimate_cost_usd = estimate_cost
 
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         if not self.is_configured():
@@ -168,9 +172,9 @@ class VisionClient:
         raise last_error or VisionError("模型调用失败")
 
     @staticmethod
-    def _mock_response(model: str) -> VisionResponse:
+    def _mock_response(model: str, mock_payload: dict[str, Any] | None = None) -> VisionResponse:
         """离线自检用假响应；mock=True 标记，禁止用于正式实验。"""
-        parsed = {
+        parsed = mock_payload or {
             "script_type": "楷书",
             "confidence": 0.81,
             "probs": {"篆书": 0.03, "隶书": 0.05, "楷书": 0.81, "行书": 0.09, "草书": 0.02},
@@ -195,11 +199,12 @@ class VisionClient:
         json_mode: bool = True,
         temperature: float = 0.0,
         mock: bool = False,
+        mock_payload: dict[str, Any] | None = None,
     ) -> VisionResponse:
         """执行一次多模态调用；返回文本、JSON 解析结果、Token 与耗时。"""
         start = time.perf_counter()
         if mock:
-            return self._mock_response(self.model)
+            return self._mock_response(self.model, mock_payload)
 
         messages: list[dict[str, Any]] = []
         if system_prompt:
@@ -219,6 +224,8 @@ class VisionClient:
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
 
         data = self._post(payload)
         try:
@@ -272,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     result = resp.to_dict()
-    result["estimated_cost_usd"] = round(client.estimate_cost_usd(resp.usage), 6)
+    result["estimated_cost"] = round(client.estimate_cost(resp.usage), 6)
     if args.image:
         result["image"] = str(args.image)
     output = json.dumps(result, ensure_ascii=False, indent=2)
