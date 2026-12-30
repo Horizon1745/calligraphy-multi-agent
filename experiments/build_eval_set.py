@@ -34,6 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", default=str(EVAL_CSV))
     parser.add_argument("--image-dir", default=str(IMAGE_DIR))
     parser.add_argument("--dry-run", action="store_true", help="仅列出缺失图片，不写 CSV")
+    parser.add_argument("--ids", default=None, help="逗号分隔的 ID 白名单，只导出指定样本")
     args = parser.parse_args(argv)
 
     if hasattr(sys.stdout, "reconfigure"):
@@ -41,6 +42,9 @@ def main(argv: list[str] | None = None) -> int:
 
     with Path(args.candidates).open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
+    if args.ids:
+        allow = {x.strip().upper() for x in args.ids.split(",") if x.strip()}
+        rows = [r for r in rows if r["id"].upper() in allow]
     img_dir = Path(args.image_dir)
     ready, missing = [], []
     for r in rows:

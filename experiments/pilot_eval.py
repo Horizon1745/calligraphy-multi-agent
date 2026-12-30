@@ -90,9 +90,11 @@ def compute_metrics(rows: list[dict[str, Any]], abstain_threshold: float = 0.70)
         if (r.get("confidence") or 0.0) < abstain_threshold
         or _margin(r.get("probs") or {}) < 0.15
     ]
+    # 仅统计真正跑过 calligrapher_agent（candidates 字段存在）且书家标注可靠的样本
     callig_gold = [
         r for r in valid
         if (r.get("gold_calligrapher") or "").strip().lower() not in UNKNOWN_LABELS
+        and r.get("calligrapher_candidates") is not None
     ]
     callig_top1 = sum(
         1 for r in callig_gold
@@ -104,6 +106,7 @@ def compute_metrics(rows: list[dict[str, Any]], abstain_threshold: float = 0.70)
         if r.get("gold_calligrapher", "").lower()
         in [c.lower() for c in (r.get("calligrapher_candidates") or [])]
     )
+    callig_abstained = sum(1 for r in callig_gold if not r.get("calligrapher_top1"))
 
     def _avg(key: str) -> float:
         vals = [r.get(key) or 0 for r in rows]
@@ -124,6 +127,7 @@ def compute_metrics(rows: list[dict[str, Any]], abstain_threshold: float = 0.70)
         "calligrapher_evaluable": len(callig_gold),
         "calligrapher_top1": callig_top1,
         "calligrapher_top3": callig_top3,
+        "calligrapher_abstained": callig_abstained,
         "total_latency_ms": round(sum(r.get("latency_ms") or 0 for r in rows), 1),
         "avg_latency_ms": _avg("latency_ms"),
         "total_tokens": sum(r.get("tokens") or 0 for r in rows),
@@ -177,7 +181,10 @@ def render_report(metrics: dict[str, Any], mode: str, run_id: str) -> str:
             f"- 可评测样本: {n}",
             f"- Top-1: {metrics['calligrapher_top1']}/{n} ({metrics['calligrapher_top1']/n:.2%})",
             f"- Top-3: {metrics['calligrapher_top3']}/{n} ({metrics['calligrapher_top3']/n:.2%})",
+            f"- 拒答（无候选）: {metrics['calligrapher_abstained']}/{n} ({metrics['calligrapher_abstained']/n:.2%})",
         ]
+    else:
+        lines += ["", "## 书家识别", "", "- 本轮为 script 模式，未调用书家 Agent，故不统计书家指标。"]
 
     lines += ["", "## 错误样本", ""]
     lines += [

@@ -1,1 +1,21 @@
 ﻿id,path,script_type,calligrapher,dynasty,work_title,source,license,note
+S002,data/eval_set/S002.jpg,篆书,王禔,民国,民国王禔篆书节录隋杨暕与王贞书 轴,http://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31052?dep=P,CC0,clue_level=medium; 作品号=购书00108500000; 文物统一编号=购书001085N000000000
+S003,data/eval_set/S003.jpg,篆书,吴昌硕,民国,民国吴昌硕篆书大中堂 轴,https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=32797,CC0,clue_level=medium; 作品号=购书00140600000; 文物统一编号=购书001406N000000000
+S004,data/eval_set/S004.jpg,篆书,杨沂孙,清,清杨沂孙篆书八言联 轴,http://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31835?dep=P,CC0,clue_level=medium; 作品号=购书00095700000; 文物统一编号=购书000957N000000000
+L002,data/eval_set/L002.jpg,隶书,赵叔孺,民国,民国赵叔孺隶书七言联 轴,http://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=31484,CC0,clue_level=medium; 作品号=购书00125400000; 文物统一编号=购书001254N000000000
+L003,data/eval_set/L003.jpg,隶书,陈鸿寿,清,清陈鸿寿隶书八言联 轴,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail?dep=P&id=31260,CC0,clue_level=medium; 作品号=购书00113700000; 文物统一编号=购书001137N000000000
+L004,data/eval_set/L004.jpg,隶书,翁方纲,清,清翁方纲华山碑 轴,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail?id=34309&dep=P&mode=full,CC0,clue_level=medium; 作品号=; 文物统一编号=购书001462N000000000
+K001,data/eval_set/K001.jpg,楷书,钱灃,清,清钱灃楷书小幅 轴,http://digitalarchive.npm.gov.tw/opendata/Pub/Detail/17573?dep=P,CC0,clue_level=medium; 作品号=赠书00015800000; 文物统一编号=赠书000158N000000000
+K002,data/eval_set/K002.jpg,楷书,陈诚,民国,民国陈诚楷书 轴,http://digitalarchive.npm.gov.tw/opendata/Pub/Detail/33926?dep=P,CC0,clue_level=high; 作品号=赠书00008200000; 文物统一编号=赠书000082N000000000
+K003,data/eval_set/K003.jpg,楷书,包世臣,清,清包世臣楷书 轴,http://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=18847,CC0,clue_level=high; 作品号=赠书00040600000; 文物统一编号=赠书000406N000000000
+K004,data/eval_set/K004.jpg,楷书,溥儒,民国,民国溥儒楷书四屏 轴,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/14862?dep=P&mode=full,CC0,clue_level=high; 作品号=赠书00011000000; 文物统一编号=赠书000110N000000000
+X001,data/eval_set/X001.jpg,行书,黄庭坚,宋,宋黄庭坚自书松风阁诗 卷,http://digitalarchive.npm.gov.tw/opendata/Pub/DetailEng/43?dep=P,CC0,clue_level=high; 作品号=故书00006900000; 文物统一编号=故书000069N000000000
+X002,data/eval_set/X002.jpg,行书,米芾,宋,宋米芾临定武兰亭 卷,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail?id=13926&dep=P&mode=full,CC0,clue_level=high; 作品号=; 文物统一编号=故书000403N000000000
+X003,data/eval_set/X003.jpg,行书,董其昌,明,明董其昌行书 轴,http://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1526,CC0,clue_level=high; 作品号=中书00000500000; 文物统一编号=中书000005N000000000
+X004,data/eval_set/X004.jpg,行书,沈尹默,民国,民国沈尹默行书 轴,http://digitalarchive.npm.gov.tw/opendata/Pub/Detail/18306?dep=P,CC0,clue_level=high; 作品号=赠书00045300000; 文物统一编号=赠书000453N000000000
+C001,data/eval_set/C001.jpg,草书,沈粲,明,明沈粲书古诗 轴,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/2473?dep=P,CC0,clue_level=low; 作品号=故书00001200000; 文物统一编号=故书000012N000000000
+C002,data/eval_set/C002.jpg,草书,文徵明,明,明文徵明草书七言诗 轴,http://digitalarchive.npm.gov.tw/opendata/Pub/Detail/1532?dep=P,CC0,clue_level=high; 作品号=中书00001100000; 文物统一编号=中书000011N000000000
+C003,data/eval_set/C003.jpg,草书,鲜于枢,元,元鲜于枢大书二十字 轴,http://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1318,CC0,clue_level=high; 作品号=故书00026400000; 文物统一编号=故书000264N000000000
+C004,data/eval_set/C004.jpg,草书,于右任,民国,民国于右任草书 轴,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/18142?dep=P&mode=full,CC0,clue_level=high; 作品号=赠书00043100000; 文物统一编号=赠书000431N000000000
+S005,data/eval_set/S005.jpg,篆书,王禔,民国,民国王禔篆书四屏 轴 节鲍明远芜城赋,https://digitalarchive.npm.gov.tw/Collection/Detail?id=30889&dep=P,CC0,clue_level=medium; 作品号=购书00106900001; 文物统一编号=购书001069N000000001
+L005,data/eval_set/L005.jpg,隶书,郑簠,清,清郑簠隶书 轴,https://digitalarchive.npm.gov.tw/opendata/Pub/Detail?id=1533&dep=P&mode=full,CC0,clue_level=medium; 作品号=; 文物统一编号=中书000012N000000000

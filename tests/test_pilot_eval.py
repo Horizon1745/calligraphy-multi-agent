@@ -51,7 +51,8 @@ class PilotEvalTests(unittest.TestCase):
         rows = [
             _pred("S001", "篆书", "篆书"),
             _pred("L001", "隶书", "隶书"),
-            _pred("K001", "楷书", "行书", 0.55),
+            _pred("K001", "楷书", "行书", 0.55, gold_calligrapher="钱灃",
+                  calligrapher_top1=None, calligrapher_candidates=[]),
             _pred("X001", "行书", "行书", 0.92, gold_calligrapher="黄庭坚",
                   calligrapher_top1="黄庭坚", calligrapher_candidates=["黄庭坚", "米芾", "苏轼"]),
             _pred("BAD", "草书", None, gate_valid=False, gate_reason="截图"),
@@ -65,9 +66,10 @@ class PilotEvalTests(unittest.TestCase):
         self.assertAlmostEqual(m["accuracy"], 0.75)
         self.assertEqual(m["confusion"]["楷书"]["行书"], 1)
         self.assertEqual(m["low_confidence_ids"], ["K001"])
-        self.assertEqual(m["calligrapher_evaluable"], 1)
+        self.assertEqual(m["calligrapher_evaluable"], 2)
         self.assertEqual(m["calligrapher_top1"], 1)
         self.assertEqual(m["calligrapher_top3"], 1)
+        self.assertEqual(m["calligrapher_abstained"], 1)
         self.assertEqual(m["total_tokens"], 3000)
         self.assertAlmostEqual(m["total_cost"], 0.006)
 

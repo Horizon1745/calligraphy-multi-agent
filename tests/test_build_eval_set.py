@@ -54,6 +54,17 @@ class BuildEvalSetTests(unittest.TestCase):
         self.assertIn("clue_level=medium", rows[0]["note"])
         self.assertIn("赠书00000100000", rows[0]["note"])
 
+    def test_ids_whitelist_filters_rows(self) -> None:
+        (self.img_dir / "S001.jpg").write_bytes(b"fake")
+        (self.img_dir / "X001.jpg").write_bytes(b"fake")
+        code = main(["--candidates", str(self.candidates),
+                     "--image-dir", str(self.img_dir), "--output", str(self.out),
+                     "--ids", "X001"])
+        self.assertEqual(code, 0)
+        with self.out.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([r["id"] for r in rows], ["X001"])
+
 
 if __name__ == "__main__":
     unittest.main()
